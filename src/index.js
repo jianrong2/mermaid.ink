@@ -13,6 +13,7 @@ import createApp from '#@/app.js';
 
 const debug = createDebug('app:index');
 const PORT = process.env.PORT || 3000;
+const IPADDR = process.env.IPADDR || '127.0.0.1';
 
 /**
  * Immediately Invoked Function Expression (IIFE) that bootstraps the server.
@@ -25,6 +26,6 @@ const PORT = process.env.PORT || 3000;
  */
 (async () => {
   const { app } = await createApp();
-  app.listen(PORT);
+  app.listen(PORT,IPADDR);
   debug('server listening on %o', PORT);
 })();
